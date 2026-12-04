@@ -39,7 +39,10 @@
   <label>Vision <textarea th:field="*{vision}" rows="3"></textarea></label>
   <h3>Contact details</h3>
   <label>Phone <input th:field="*{phone}"></label>
-  <label>Email <input th:field="*{email}"></label>
+  <label>Business email <input type="email" th:field="*{email}"></label>
+  <label>Product enquiry email <input type="email" th:field="*{enquiryEmail}" placeholder="Leave blank to use business email"></label>
+  <label>WhatsApp number for product enquiries <input th:field="*{whatsappNumber}" inputmode="numeric" placeholder="919876543210"></label>
+  <small>Enter country code and mobile number without +, spaces or dashes. Example: 919876543210.</small>
   <label>Address <input th:field="*{address}"></label>
   <label>Working hours <input th:field="*{workingHours}"></label>
   <button class="btn">Save</button>
