@@ -21,6 +21,9 @@ public class SiteSetting {
     @Column(length = 4000) private String vision;
     private String phone;
     private String email;
+    /** International WhatsApp number, digits only, e.g. 919876543210. */
+    private String whatsappNumber;
+    private String enquiryEmail;
     private String address;
     private String workingHours;
 }
