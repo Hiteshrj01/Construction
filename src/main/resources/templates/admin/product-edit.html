@@ -28,7 +28,7 @@
       <label>Product name<input name="name" th:value="${product.name}" required></label>
       <label>Description<textarea name="description" rows="4" th:text="${product.description}" required></textarea></label>
       <div class="edit-image-preview" th:if="${product.imagePath}">
-        <img th:src="@{${product.imagePath}}" alt="Current product image"><span>Current product image</span>
+        <img th:src="${product.imagePath}" alt="Current product image"><span>Current product image</span>
       </div>
       <label>Replace image (optional)<input type="file" name="image" accept="image/*"></label>
       <button class="btn">Save product</button>
