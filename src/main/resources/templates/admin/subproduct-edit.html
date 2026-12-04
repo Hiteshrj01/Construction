@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit sub-product | Admin Panel</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="admin">
+<header class="nav">
+  <a class="brand" th:href="@{/admin}">Admin Panel</a>
+  <nav>
+    <a th:href="@{/admin}">Dashboard</a>
+    <a th:href="@{/admin/settings}">Site Content</a>
+    <a th:href="@{/admin/products}">Products</a>
+    <a th:href="@{/admin/messages}">Messages</a>
+    <a th:href="@{/admin/password}">Password</a>
+    <a th:href="@{/}" target="_blank">View Site</a>
+    <form th:action="@{/admin/logout}" method="post" class="inline"><button class="link">Logout</button></form>
+  </nav>
+</header>
+<main class="wrap subproduct-edit-page">
+  <div class="edit-page-top">
+    <a class="back-link" th:href="@{/admin/products/{id}(id=\${product.id})}">&larr; Back to <span th:text="\${product.name}"></span></a>
+    <span class="edit-page-label">PRODUCT MANAGEMENT</span>
+  </div>
+  <div th:if="\${msg}" class="alert ok" th:text="\${msg}"></div>
+  <div th:if="\${error}" class="alert err" th:text="\${error}"></div>
+  <section class="subproduct-edit-card">
+    <div class="edit-card-heading">
+      <div>
+        <p class="edit-eyebrow">SUB-PRODUCT DETAILS</p>
+        <h1>Edit sub-product</h1>
+        <p class="edit-intro">Update the name, description or image for this item.</p>
+      </div>
+      <span class="edit-step">EDIT</span>
+    </div>
+    <form th:action="@{/admin/subs/{id}/edit(id=\${subProduct.id})}" method="post" enctype="multipart/form-data" class="subproduct-edit-form">
+      <div class="edit-field">
+        <label for="sub-name">Sub-product name</label>
+        <input id="sub-name" name="name" th:value="\${subProduct.name}" placeholder="Enter sub-product name" required>
+      </div>
+      <div class="edit-field">
+        <label for="sub-description">Description</label>
+        <textarea id="sub-description" name="description" rows="6" th:text="\${subProduct.description}" placeholder="Describe this sub-product" required></textarea>
+      </div>
+      <div class="edit-field">
+        <label>Current image</label>
+        <div class="edit-image-preview" th:if="\${subProduct.imagePath}">
+          <img th:src="@{\${subProduct.imagePath}}" alt="Current sub-product image">
+          <span>Currently uploaded image</span>
+        </div>
+        <div class="edit-image-empty" th:unless="\${subProduct.imagePath}">No image uploaded for this item.</div>
+      </div>
+      <div class="edit-field">
+        <label for="sub-image">Replace image <span class="optional-label">(optional)</span></label>
+        <input id="sub-image" type="file" name="image" accept="image/*">
+        <small class="field-help">Choose a new image only if you want to replace the current one.</small>
+      </div>
+      <div class="edit-form-footer">
+        <a class="btn outline" th:href="@{/admin/products/{id}(id=\${product.id})}">Cancel</a>
+        <button class="btn" type="submit">Save changes</button>
+      </div>
+    </form>
+  </section>
+</main>
+</body>
+</html>
