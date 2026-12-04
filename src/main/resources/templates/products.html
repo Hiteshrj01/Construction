@@ -18,13 +18,18 @@
 <section class="wrap section">
   <h1>Products</h1>
   <div class="grid">
-    <a class="card" th:each="p : ${products}" th:href="@{/products/{id}(id=${p.id})}">
-      <img th:if="${p.imagePath}" th:src="${p.imagePath}" alt="">
-      <div th:unless="${p.imagePath}" class="noimg">No image</div>
-      <h3 th:text="${p.name}"></h3>
-      <p th:text="${#strings.abbreviate(p.description, 120)}"></p>
-      <small th:text="${#lists.size(p.subProducts)} + ' sub-products'"></small>
-    </a>
+    <article class="card product-card" th:each="p : ${products}">
+      <a class="product-card-main" th:href="@{/products/{id}(id=${p.id})}">
+        <img th:if="${p.imagePath}" th:src="${p.imagePath}" alt="">
+        <div th:unless="${p.imagePath}" class="noimg">No image</div>
+        <h3 th:text="${p.name}"></h3>
+        <p th:text="${#strings.abbreviate(p.description, 120)}"></p>
+      </a>
+      <div class="product-enquiry-actions">
+        <a class="btn enquiry-whatsapp" th:if="${site.whatsappNumber != null and !#strings.isEmpty(site.whatsappNumber)}" th:href="@{https://wa.me/{number}(number=${site.whatsappNumber},text=${'Hello, I am interested in ' + p.name + '. Please share more details.'})}" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        <a class="btn outline" th:if="${(site.enquiryEmail != null and !#strings.isEmpty(site.enquiryEmail)) or (site.email != null and !#strings.isEmpty(site.email))}" th:href="${'mailto:' + (site.enquiryEmail != null and !#strings.isEmpty(site.enquiryEmail) ? site.enquiryEmail : site.email) + '?subject=' + #uris.escapeQueryParam('Product enquiry: ' + p.name) + '&body=' + #uris.escapeQueryParam('Hello, I am interested in ' + p.name + '. Please share more details.')}">Email enquiry</a>
+      </div>
+    </article>
   </div>
   <p th:if="${#lists.isEmpty(products)}">No products added yet.</p>
 </section>
