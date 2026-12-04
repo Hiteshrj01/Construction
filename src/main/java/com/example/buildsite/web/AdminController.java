@@ -160,6 +160,27 @@ public class AdminController {
         return "redirect:/admin/products/" + id;
     }
 
+    @PostMapping("/subs/{id}/edit")
+    public String updateSub(@PathVariable Long id, @RequestParam String name,
+                            @RequestParam String description,
+                            @RequestParam(required = false) MultipartFile image,
+                            RedirectAttributes ra) {
+        Long productId = null;
+        try {
+            SubProduct s = subs.findById(id).orElseThrow();
+            productId = s.getProduct().getId();
+            s.setName(name);
+            s.setDescription(description);
+            String path = storage.save(image);
+            if (path != null) s.setImagePath(path);
+            subs.save(s);
+            ra.addFlashAttribute("msg", "Sub-product updated successfully");
+        } catch (Exception e) {
+            ra.addFlashAttribute("error", e.getMessage());
+        }
+        return productId == null ? "redirect:/admin/products" : "redirect:/admin/products/" + productId;
+    }
+
     @PostMapping("/subs/{id}/delete")
     public String deleteSub(@PathVariable Long id) {
         Long productId = subs.findById(id).map(s -> s.getProduct().getId()).orElse(null);
