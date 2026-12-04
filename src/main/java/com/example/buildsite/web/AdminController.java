@@ -160,6 +160,14 @@ public class AdminController {
         return "redirect:/admin/products/" + id;
     }
 
+    @GetMapping("/subs/{id}/edit")
+    public String subProductEdit(@PathVariable Long id, Model m) {
+        SubProduct subProduct = subs.findById(id).orElseThrow();
+        m.addAttribute("subProduct", subProduct);
+        m.addAttribute("product", subProduct.getProduct());
+        return "admin/subproduct-edit";
+    }
+
     @PostMapping("/subs/{id}/edit")
     public String updateSub(@PathVariable Long id, @RequestParam String name,
                             @RequestParam String description,

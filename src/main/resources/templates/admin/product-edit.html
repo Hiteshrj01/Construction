@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Panel</title>
+<title>Manage Product | Admin Panel</title>
 <link rel="stylesheet" th:href="@{/css/style.css}"></head>
 <body class="admin">
 <header class="nav">
@@ -17,64 +17,59 @@
   </nav>
 </header>
 <main class="wrap">
-<div th:if="${msg}" class="alert ok" th:text="${msg}"></div>
-<div th:if="${error}" class="alert err" th:text="${error}"></div>
-<a th:href="@{/admin/products}">&larr; All products</a>
-<h1 th:text="'Edit: ' + ${product.name}"></h1>
-<form class="card" th:action="@{/admin/products/{id}/edit(id=${product.id})}" method="post" enctype="multipart/form-data">
-  <input name="name" th:value="${product.name}" required>
-  <textarea name="description" rows="3" th:text="${product.description}" required></textarea>
-  <img th:if="${product.imagePath}" class="thumb" th:src="@{${product.imagePath}}" alt="">
-  <label>Replace image <input type="file" name="image" accept="image/*"></label>
-  <button class="btn">Save product</button>
-</form>
+  <div th:if="${msg}" class="alert ok" th:text="${msg}"></div>
+  <div th:if="${error}" class="alert err" th:text="${error}"></div>
+  <a class="back-link" th:href="@{/admin/products}">&larr; All products</a>
+  <h1 class="manage-title" th:text="'Manage: ' + ${product.name}"></h1>
 
-<section class="subproducts-section">
-  <div class="subproducts-heading">
-    <div><h2>Sub-products</h2><p>Manage the items under this product.</p></div>
-    <span class="subproduct-count" th:text="${#lists.size(product.subProducts)} + ' items'"></span>
-  </div>
-
-  <details class="subproduct-add">
-    <summary><span class="add-mark">+</span> Add sub-product</summary>
-    <form th:action="@{/admin/products/{id}/subs(id=${product.id})}" method="post" enctype="multipart/form-data">
-      <div class="subproduct-form-grid">
-        <label>Name<input name="name" placeholder="Sub-product name" required></label>
-        <label>Description<textarea name="description" rows="3" placeholder="Description" required></textarea></label>
-        <label class="subproduct-file">Image (optional)<input type="file" name="image" accept="image/*"></label>
+  <section class="product-edit-card">
+    <h2>Product details</h2>
+    <form th:action="@{/admin/products/{id}/edit(id=${product.id})}" method="post" enctype="multipart/form-data">
+      <label>Product name<input name="name" th:value="${product.name}" required></label>
+      <label>Description<textarea name="description" rows="4" th:text="${product.description}" required></textarea></label>
+      <div class="edit-image-preview" th:if="${product.imagePath}">
+        <img th:src="@{${product.imagePath}}" alt="Current product image"><span>Current product image</span>
       </div>
-      <button class="btn">Add sub-product</button>
+      <label>Replace image (optional)<input type="file" name="image" accept="image/*"></label>
+      <button class="btn">Save product</button>
     </form>
-  </details>
+  </section>
 
-  <div class="subproduct-list">
-    <div th:if="${#lists.isEmpty(product.subProducts)}" class="subproduct-empty">No sub-products added yet.</div>
-    <article class="subproduct-row" th:each="s : ${product.subProducts}">
-      <img class="subproduct-avatar" th:if="${s.imagePath}" th:src="@{${s.imagePath}}" alt="">
-      <div class="subproduct-avatar subproduct-noimage" th:unless="${s.imagePath}">—</div>
-      <div class="subproduct-summary">
-        <strong th:text="${s.name}"></strong>
-        <p th:text="${s.description}"></p>
-      </div>
-      <div class="subproduct-actions">
-        <details class="subproduct-edit">
-          <summary class="btn small">Edit</summary>
-          <form th:action="@{/admin/subs/{id}/edit(id=${s.id})}" method="post" enctype="multipart/form-data">
-            <label>Name<input name="name" th:value="${s.name}" required></label>
-            <label>Description<textarea name="description" rows="3" th:text="${s.description}" required></textarea></label>
-            <div class="subproduct-current-image" th:if="${s.imagePath}">
-              <img class="thumb" th:src="@{${s.imagePath}}" alt="Current image">
-              <span>Current image</span>
-            </div>
-            <label>Replace image (optional)<input type="file" name="image" accept="image/*"></label>
-            <div class="subproduct-form-actions"><button class="btn small">Save changes</button></div>
+  <section class="subproducts-section">
+    <div class="subproducts-heading">
+      <div><h2>Sub-products</h2><p>Manage the items under this product.</p></div>
+      <span class="subproduct-count" th:text="${#lists.size(product.subProducts)} + ' items'"></span>
+    </div>
+
+    <details class="subproduct-add">
+      <summary><span class="add-mark">+</span> Add sub-product</summary>
+      <form th:action="@{/admin/products/{id}/subs(id=${product.id})}" method="post" enctype="multipart/form-data">
+        <div class="subproduct-form-grid">
+          <label>Name<input name="name" placeholder="Sub-product name" required></label>
+          <label>Description<textarea name="description" rows="3" placeholder="Description" required></textarea></label>
+          <label class="subproduct-file">Image (optional)<input type="file" name="image" accept="image/*"></label>
+        </div>
+        <button class="btn">Add sub-product</button>
+      </form>
+    </details>
+
+    <div class="subproduct-list">
+      <div th:if="${#lists.isEmpty(product.subProducts)}" class="subproduct-empty">No sub-products added yet.</div>
+      <article class="subproduct-row" th:each="s : ${product.subProducts}">
+        <img class="subproduct-avatar" th:if="${s.imagePath}" th:src="@{${s.imagePath}}" alt="">
+        <div class="subproduct-avatar subproduct-noimage" th:unless="${s.imagePath}">—</div>
+        <div class="subproduct-summary">
+          <strong th:text="${s.name}"></strong>
+          <p th:text="${s.description}"></p>
+        </div>
+        <div class="subproduct-actions">
+          <a class="btn small" th:href="@{/admin/subs/{id}/edit(id=${s.id})}">Edit</a>
+          <form th:action="@{/admin/subs/{id}/delete(id=${s.id})}" method="post" onsubmit="return confirm('Delete this sub-product?')">
+            <button class="btn small danger">Delete</button>
           </form>
-        </details>
-        <form th:action="@{/admin/subs/{id}/delete(id=${s.id})}" method="post" onsubmit="return confirm('Delete this sub-product?')">
-          <button class="btn small danger">Delete</button>
-        </form>
-      </div>
-    </article>
-  </div>
-</section>
-</main></body></html>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+</body></html>
