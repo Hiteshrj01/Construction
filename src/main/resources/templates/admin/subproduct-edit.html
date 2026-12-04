@@ -47,7 +47,7 @@
       <div class="edit-field">
         <label>Current image</label>
         <div class="edit-image-preview" th:if="${subProduct.imagePath}">
-          <img th:src="@{${subProduct.imagePath}}" alt="Current sub-product image">
+          <img th:src="${subProduct.imagePath}" alt="Current sub-product image">
           <span>Currently uploaded image</span>
         </div>
         <div class="edit-image-empty" th:unless="${subProduct.imagePath}">No image uploaded for this item.</div>
