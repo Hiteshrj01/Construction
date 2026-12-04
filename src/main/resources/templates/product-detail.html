@@ -20,20 +20,39 @@
   <h1 th:text="${product.name}"></h1>
   <img th:if="${product.imagePath}" class="banner" th:src="${product.imagePath}" alt="">
   <p class="pre" th:text="${product.description}"></p>
-  <h2>Sub Products</h2>
-  <p th:if="${#lists.isEmpty(product.subProducts)}">No sub-products yet.</p>
-  <div class="grid">
-    <div class="card" th:each="s : ${product.subProducts}">
-      <img th:if="${s.imagePath}" th:src="${s.imagePath}" alt="">
-      <div th:unless="${s.imagePath}" class="noimg">No image</div>
-      <h3 th:text="${s.name}"></h3>
-      <p class="pre" th:text="${s.description}"></p>
+
+  <section class="subproduct-enquiry-section">
+    <div class="subproduct-enquiry-heading">
+      <div>
+        <h2>Available Options</h2>
+        <p>Select a sub-product to enquire about its details.</p>
+      </div>
     </div>
-  </div>
-  <div class="product-enquiry-actions detail-enquiry-actions">
-    <a class="btn enquiry-whatsapp" th:if="${site.whatsappNumber != null and !#strings.isEmpty(site.whatsappNumber)}" th:href="${'https://wa.me/' + site.whatsappNumber + '?text=' + #uris.escapeQueryParam('Hello, I am interested in ' + product.name + '. Please share more details.')}" target="_blank" rel="noopener">Enquire on WhatsApp</a>
-    <a class="btn outline" th:if="${(site.enquiryEmail != null and !#strings.isEmpty(site.enquiryEmail)) or (site.email != null and !#strings.isEmpty(site.email))}" th:href="${'mailto:' + (site.enquiryEmail != null and !#strings.isEmpty(site.enquiryEmail) ? site.enquiryEmail : site.email) + '?subject=' + #uris.escapeQueryParam('Product enquiry: ' + product.name) + '&body=' + #uris.escapeQueryParam('Hello, I am interested in ' + product.name + '. Please share more details.')}">Email enquiry</a>
-  </div>
+    <p class="subproduct-enquiry-empty" th:if="${#lists.isEmpty(product.subProducts)}">No sub-products available yet.</p>
+
+    <div class="subproduct-enquiry-grid">
+      <article class="subproduct-enquiry-card" th:each="s : ${product.subProducts}"
+        th:with="enquiryText=${'Hello, I am interested in this sub-product.&#10;&#10;Main Product: ' + product.name + '&#10;Sub-product: ' + s.name + '&#10;Description: ' + (s.description != null ? s.description : 'Not provided') + (s.imagePath != null and !#strings.isEmpty(s.imagePath) ? '&#10;Image: ' + s.imagePath : '') + '&#10;&#10;Please share price, availability and more details.'},
+        enquirySubject=${'Enquiry: ' + s.name}">
+        <img th:if="${s.imagePath != null and !#strings.isEmpty(s.imagePath)}" class="subproduct-enquiry-image" th:src="${s.imagePath}" th:alt="${s.name}">
+        <div th:unless="${s.imagePath != null and !#strings.isEmpty(s.imagePath)}" class="subproduct-enquiry-noimage">No image available</div>
+        <div class="subproduct-enquiry-content">
+          <h3 th:text="${s.name}"></h3>
+          <p class="pre" th:text="${s.description}"></p>
+        </div>
+        <div class="subproduct-enquiry-actions">
+          <a class="btn enquiry-whatsapp"
+             th:if="${site.whatsappNumber != null and !#strings.isEmpty(site.whatsappNumber)}"
+             th:href="${'https://wa.me/' + #strings.replace(#strings.replace(#strings.replace(site.whatsappNumber, '+', ''), ' ', ''), '-', '') + '?text=' + #uris.escapeQueryParam(enquiryText)}"
+             target="_blank" rel="noopener">WhatsApp Enquiry</a>
+          <a class="btn outline"
+             th:if="${(site.enquiryEmail != null and !#strings.isEmpty(site.enquiryEmail)) or (site.email != null and !#strings.isEmpty(site.email))}"
+             th:href="${'mailto:' + (site.enquiryEmail != null and !#strings.isEmpty(site.enquiryEmail) ? site.enquiryEmail : site.email) + '?subject=' + #uris.escapeQueryParam(enquirySubject) + '&amp;body=' + #uris.escapeQueryParam(enquiryText)}">Email Enquiry</a>
+          <span class="enquiry-contact-missing" th:if="${(site.whatsappNumber == null or #strings.isEmpty(site.whatsappNumber)) and (site.enquiryEmail == null or #strings.isEmpty(site.enquiryEmail)) and (site.email == null or #strings.isEmpty(site.email))}">Enquiry contact details are not configured yet.</span>
+        </div>
+      </article>
+    </div>
+  </section>
 </section>
 <footer class="footer">
   <div class="wrap cols">
