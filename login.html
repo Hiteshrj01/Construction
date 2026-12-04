@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Login</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body class="admin">
+<form class="card narrow" th:action="@{/admin/login}" method="post">
+  <h1>Admin Login</h1>
+  <div th:if="${param.error}" class="alert err">Invalid username or password.</div>
+  <input name="username" placeholder="Username" required autofocus>
+  <input name="password" type="password" placeholder="Password" required>
+  <button class="btn">Sign in</button>
+  <p><a th:href="@{/}">&larr; Back to website</a></p>
+</form>
+</body></html>

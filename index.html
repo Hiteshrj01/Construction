@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="${site.companyName}">Site</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<header class="nav home-nav">
+  <a class="brand" th:href="@{/}">
+    <span class="brand-symbol" aria-hidden="true" th:text="${#strings.substring(site.companyName, 0, 1)}"></span>
+    <span th:text="${site.companyName}"></span>
+  </a>
+  <nav>
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/about}">About Us</a>
+    <a th:href="@{/products}">Products</a>
+    <a th:href="@{/contact}">Contact Us</a>
+  </nav>
+</header>
+<div th:if="${msg}" class="alert ok" th:text="${msg}"></div>
+<div th:if="${error}" class="alert err" th:text="${error}"></div>
+<section class="hero hero-slider home-hero"
+         th:with="heroImages=${site.heroImages != null and !#strings.isEmpty(site.heroImages) ? site.heroImages : 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80;https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=1600&q=80;https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1600&q=80'}"
+         th:attr="data-images=${heroImages}">
+  <div class="hero-slides"></div>
+  <div class="hero-overlay"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="hero-kicker"><span class="hero-kicker-dot"></span>Construction you can trust</div>
+      <h1>
+        <th:block th:if="${#strings.contains(site.heroTitle, ' You')}">
+          <span th:text="${#strings.substringBefore(site.heroTitle, ' You')}"></span><br>
+          <span th:text="${'You' + #strings.substringAfter(site.heroTitle, ' You')}"></span>
+        </th:block>
+        <th:block th:unless="${#strings.contains(site.heroTitle, ' You')}" th:text="${site.heroTitle}"></th:block>
+      </h1>
+      <p th:text="${site.heroText}"></p>
+      <div class="hero-actions">
+        <a class="btn hero-cta" th:href="@{/contact}">Build With Us <span aria-hidden="true">&rarr;</span></a>
+        <a class="hero-secondary" th:href="@{/about}"><span class="hero-play" aria-hidden="true">&#9654;</span> Discover Our Approach</a>
+      </div>
+      <div class="hero-project-card">
+        <img th:src="${heroImages.split(';')[0]}" th:alt="${site.companyName + ' construction project'}">
+        <div class="hero-project-copy">
+          <small>Quality in every detail</small>
+          <strong th:text="${site.tagline}"></strong>
+          <span>Residential &middot; Commercial &middot; Industrial</span>
+        </div>
+        <a class="hero-project-link" th:href="@{/products}" aria-label="Explore our projects">&nearr;</a>
+      </div>
+    </div>
+    <aside class="hero-aside">
+      <div class="hero-quality-card">
+        <span class="quality-icon" aria-hidden="true">&#9670;</span>
+        <small>Built to last</small>
+        <strong>Complete construction services</strong>
+        <a th:href="@{/products}">Explore our projects <span aria-hidden="true">&nearr;</span></a>
+      </div>
+      <div class="hero-trust-card">
+        <span class="trust-mark" aria-hidden="true" th:text="${#strings.substring(site.companyName, 0, 1)}"></span>
+        <span class="trust-copy">
+          <strong>Experience that builds confidence</strong>
+          <small>From the first plan to the final handover</small>
+        </span>
+        <span class="trust-arrow" aria-hidden="true">&nearr;</span>
+      </div>
+      <div class="hero-scroll"><span>Scroll to discover</span><span aria-hidden="true">&darr;</span></div>
+    </aside>
+  </div>
+</section>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const slider = document.querySelector('.hero-slider');
+    if (!slider) return;
+    const slideContainer = slider.querySelector('.hero-slides');
+    if (!slideContainer) return;
+
+    const raw = (slider.dataset.images || '').split(/[;\n]+/).map(s => s.trim()).filter(Boolean);
+    if (raw.length === 0) return;
+
+    raw.forEach((src, index) => {
+      const slide = document.createElement('div');
+      slide.className = 'hero-slide' + (index === 0 ? ' active' : '');
+      slide.style.backgroundImage = "linear-gradient(90deg, rgba(196, 230, 241, .82), rgba(196, 230, 241, .42) 54%, rgba(10, 27, 38, .18)), url('" + src + "')";
+      slideContainer.appendChild(slide);
+    });
+
+    let current = 0;
+    const slides = Array.from(slider.querySelectorAll('.hero-slide'));
+    setInterval(() => {
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+    }, 4000);
+  });
+</script>
+<section class="wrap section">
+  <h2 th:text="${site.aboutTitle}"></h2>
+  <p th:text="${#strings.abbreviate(site.aboutText, 350)}"></p>
+  <a class="btn outline" th:href="@{/about}">Read more</a>
+</section>
+<section class="wrap section">
+  <h2>Our Products</h2>
+  <div class="grid">
+    <a class="card" th:each="p : ${products}" th:href="@{/products/{id}(id=${p.id})}">
+      <img th:if="${p.imagePath}" th:src="@{${p.imagePath}}" alt="">
+      <div th:unless="${p.imagePath}" class="noimg">No image</div>
+      <h3 th:text="${p.name}"></h3>
+      <p th:text="${#strings.abbreviate(p.description, 110)}"></p>
+    </a>
+  </div>
+</section>
+<footer class="footer">
+  <div class="wrap cols">
+    <div><h4 th:text="${site.companyName}"></h4><p th:text="${site.tagline}"></p></div>
+    <div><h4>Contact</h4><p th:text="${site.address}"></p><p th:text="${site.phone}"></p><p th:text="${site.email}"></p></div>
+    <div><h4>Hours</h4><p th:text="${site.workingHours}"></p></div>
+  </div>
+  <p class="copy">&copy; <span th:text="${site.companyName}"></span> &middot; <a th:href="@{/admin}">Admin Login</a></p>
+</footer>
+</body></html>

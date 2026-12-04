@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Panel</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body class="admin">
+<header class="nav">
+  <a class="brand" th:href="@{/admin}">Admin Panel</a>
+  <nav>
+    <a th:href="@{/admin}">Dashboard</a>
+    <a th:href="@{/admin/settings}">Site Content</a>
+    <a th:href="@{/admin/products}">Products</a>
+    <a th:href="@{/admin/messages}">Messages</a>
+    <a th:href="@{/admin/password}">Password</a>
+    <a th:href="@{/}" target="_blank">View Site</a>
+    <form th:action="@{/admin/logout}" method="post" class="inline"><button class="link">Logout</button></form>
+  </nav>
+</header>
+<main class="wrap">
+<div th:if="${msg}" class="alert ok" th:text="${msg}"></div>
+<div th:if="${error}" class="alert err" th:text="${error}"></div>
+<a th:href="@{/admin/products}">&larr; All products</a>
+<h1 th:text="'Edit: ' + ${product.name}"></h1>
+<form class="card" th:action="@{/admin/products/{id}/edit(id=${product.id})}" method="post" enctype="multipart/form-data">
+  <input name="name" th:value="${product.name}" required>
+  <textarea name="description" rows="3" th:text="${product.description}" required></textarea>
+  <img th:if="${product.imagePath}" class="thumb" th:src="@{${product.imagePath}}" alt="">
+  <label>Replace image <input type="file" name="image" accept="image/*"></label>
+  <button class="btn">Save product</button>
+</form>
+
+<h2>Sub-products</h2>
+<form class="card" th:action="@{/admin/products/{id}/subs(id=${product.id})}" method="post" enctype="multipart/form-data">
+  <h3>Add sub-product</h3>
+  <input name="name" placeholder="Sub-product name" required>
+  <textarea name="description" rows="3" placeholder="Description" required></textarea>
+  <label>Image <input type="file" name="image" accept="image/*"></label>
+  <button class="btn">Add sub-product</button>
+</form>
+<table>
+  <tr><th>Image</th><th>Name</th><th>Description</th><th></th></tr>
+  <tr th:each="s : ${product.subProducts}">
+    <td><img th:if="${s.imagePath}" class="thumb" th:src="@{${s.imagePath}}" alt=""></td>
+    <td th:text="${s.name}"></td><td th:text="${s.description}"></td>
+    <td><form th:action="@{/admin/subs/{id}/delete(id=${s.id})}" method="post" onsubmit="return confirm('Delete?')"><button class="btn small danger">Delete</button></form></td>
+  </tr>
+</table>
+</main></body></html>

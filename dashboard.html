@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Panel</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body class="admin">
+<header class="nav">
+  <a class="brand" th:href="@{/admin}">Admin Panel</a>
+  <nav>
+    <a th:href="@{/admin}">Dashboard</a>
+    <a th:href="@{/admin/settings}">Site Content</a>
+    <a th:href="@{/admin/products}">Products</a>
+    <a th:href="@{/admin/messages}">Messages</a>
+    <a th:href="@{/admin/password}">Password</a>
+    <a th:href="@{/}" target="_blank">View Site</a>
+    <form th:action="@{/admin/logout}" method="post" class="inline"><button class="link">Logout</button></form>
+  </nav>
+</header>
+<main class="wrap">
+<div th:if="${msg}" class="alert ok" th:text="${msg}"></div>
+<div th:if="${error}" class="alert err" th:text="${error}"></div>
+<h1>Dashboard</h1>
+<div class="grid">
+  <a class="card stat" th:href="@{/admin/products}"><b th:text="${productCount}"></b>Products</a>
+  <a class="card stat" th:href="@{/admin/products}"><b th:text="${subCount}"></b>Sub-products</a>
+  <a class="card stat" th:href="@{/admin/messages}"><b th:text="${messageCount}"></b>Messages</a>
+</div>
+<p>Use <b>Site Content</b> to edit Home, About Us and Contact details, and <b>Products</b> to manage products and sub-products.</p>
+</main></body></html>

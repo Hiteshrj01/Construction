@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="${site.companyName}">Site</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<header class="nav">
+  <a class="brand" th:href="@{/}" th:text="${site.companyName}"></a>
+  <nav>
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/about}">About Us</a>
+    <a th:href="@{/products}">Products</a>
+    <a th:href="@{/contact}">Contact Us</a>
+  </nav>
+</header>
+<div th:if="${msg}" class="alert ok" th:text="${msg}"></div>
+<div th:if="${error}" class="alert err" th:text="${error}"></div>
+<section class="wrap section">
+  <a th:href="@{/products}">&larr; All products</a>
+  <h1 th:text="${product.name}"></h1>
+  <img th:if="${product.imagePath}" class="banner" th:src="@{${product.imagePath}}" alt="">
+  <p class="pre" th:text="${product.description}"></p>
+  <h2>Sub Products</h2>
+  <p th:if="${#lists.isEmpty(product.subProducts)}">No sub-products yet.</p>
+  <div class="grid">
+    <div class="card" th:each="s : ${product.subProducts}">
+      <img th:if="${s.imagePath}" th:src="@{${s.imagePath}}" alt="">
+      <div th:unless="${s.imagePath}" class="noimg">No image</div>
+      <h3 th:text="${s.name}"></h3>
+      <p class="pre" th:text="${s.description}"></p>
+    </div>
+  </div>
+  <a class="btn" th:href="@{/contact}">Enquire about this</a>
+</section>
+<footer class="footer">
+  <div class="wrap cols">
+    <div><h4 th:text="${site.companyName}"></h4><p th:text="${site.tagline}"></p></div>
+    <div><h4>Contact</h4><p th:text="${site.address}"></p><p th:text="${site.phone}"></p><p th:text="${site.email}"></p></div>
+    <div><h4>Hours</h4><p th:text="${site.workingHours}"></p></div>
+  </div>
+  <p class="copy">&copy; <span th:text="${site.companyName}"></span> &middot; <a th:href="@{/admin}">Admin Login</a></p>
+</footer>
+</body></html>

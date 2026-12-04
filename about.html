@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="${site.companyName}">Site</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<header class="nav">
+  <a class="brand" th:href="@{/}" th:text="${site.companyName}"></a>
+  <nav>
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/about}">About Us</a>
+    <a th:href="@{/products}">Products</a>
+    <a th:href="@{/contact}">Contact Us</a>
+  </nav>
+</header>
+<div th:if="${msg}" class="alert ok" th:text="${msg}"></div>
+<div th:if="${error}" class="alert err" th:text="${error}"></div>
+<section class="wrap section">
+  <h1 th:text="${site.aboutTitle}"></h1>
+  <p class="pre" th:text="${site.aboutText}"></p>
+  <div class="grid two">
+    <div class="card"><h3>Our Mission</h3><p class="pre" th:text="${site.mission}"></p></div>
+    <div class="card"><h3>Our Vision</h3><p class="pre" th:text="${site.vision}"></p></div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="wrap cols">
+    <div><h4 th:text="${site.companyName}"></h4><p th:text="${site.tagline}"></p></div>
+    <div><h4>Contact</h4><p th:text="${site.address}"></p><p th:text="${site.phone}"></p><p th:text="${site.email}"></p></div>
+    <div><h4>Hours</h4><p th:text="${site.workingHours}"></p></div>
+  </div>
+  <p class="copy">&copy; <span th:text="${site.companyName}"></span> &middot; <a th:href="@{/admin}">Admin Login</a></p>
+</footer>
+</body></html>

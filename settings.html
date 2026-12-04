@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Panel</title>
+<link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body class="admin">
+<header class="nav">
+  <a class="brand" th:href="@{/admin}">Admin Panel</a>
+  <nav>
+    <a th:href="@{/admin}">Dashboard</a>
+    <a th:href="@{/admin/settings}">Site Content</a>
+    <a th:href="@{/admin/products}">Products</a>
+    <a th:href="@{/admin/messages}">Messages</a>
+    <a th:href="@{/admin/password}">Password</a>
+    <a th:href="@{/}" target="_blank">View Site</a>
+    <form th:action="@{/admin/logout}" method="post" class="inline"><button class="link">Logout</button></form>
+  </nav>
+</header>
+<main class="wrap">
+<div th:if="${msg}" class="alert ok" th:text="${msg}"></div>
+<div th:if="${error}" class="alert err" th:text="${error}"></div>
+<h1>Site Content</h1>
+<form class="card" th:action="@{/admin/settings}" th:object="${form}" method="post" enctype="multipart/form-data">
+  <h3>General &amp; Home page</h3>
+  <label>Company name <input th:field="*{companyName}" required></label>
+  <label>Tagline <input th:field="*{tagline}"></label>
+  <label>Home banner title <input th:field="*{heroTitle}"></label>
+  <label>Home banner images (URL list or upload multiple files)</label>
+  <textarea th:field="*{heroImages}" rows="4" placeholder="https://example.com/1.jpg;https://example.com/2.jpg"></textarea>
+  <label>Upload home banner images (multiple allowed)
+    <input type="file" name="heroFiles" accept="image/*" multiple>
+  </label>
+  <small>Uploaded files are saved in the site and added to the banner list automatically.</small>
+  <label>Home banner text <textarea th:field="*{heroText}" rows="3"></textarea></label>
+  <h3>About Us page</h3>
+  <label>Heading <input th:field="*{aboutTitle}"></label>
+  <label>About text <textarea th:field="*{aboutText}" rows="7"></textarea></label>
+  <label>Mission <textarea th:field="*{mission}" rows="3"></textarea></label>
+  <label>Vision <textarea th:field="*{vision}" rows="3"></textarea></label>
+  <h3>Contact details</h3>
+  <label>Phone <input th:field="*{phone}"></label>
+  <label>Email <input th:field="*{email}"></label>
+  <label>Address <input th:field="*{address}"></label>
+  <label>Working hours <input th:field="*{workingHours}"></label>
+  <button class="btn">Save</button>
+</form>
+</main></body></html>
