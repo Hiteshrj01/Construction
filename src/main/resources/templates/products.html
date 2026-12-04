@@ -19,7 +19,7 @@
   <h1>Products</h1>
   <div class="grid">
     <a class="card" th:each="p : ${products}" th:href="@{/products/{id}(id=${p.id})}">
-      <img th:if="${p.imagePath}" th:src="@{${p.imagePath}}" alt="">
+      <img th:if="${p.imagePath}" th:src="${p.imagePath}" alt="">
       <div th:unless="${p.imagePath}" class="noimg">No image</div>
       <h3 th:text="${p.name}"></h3>
       <p th:text="${#strings.abbreviate(p.description, 120)}"></p>
