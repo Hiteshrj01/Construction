@@ -18,7 +18,7 @@
 <section class="wrap section">
   <a th:href="@{/products}">&larr; All products</a>
   <h1 th:text="${product.name}"></h1>
-  <img th:if="${product.imagePath}" class="banner" th:src="@{${product.imagePath}}" alt="">
+  <img th:if="${product.imagePath}" class="banner" th:src="${product.imagePath}" alt="">
   <p class="pre" th:text="${product.description}"></p>
   <h2>Sub Products</h2>
   <p th:if="${#lists.isEmpty(product.subProducts)}">No sub-products yet.</p>
