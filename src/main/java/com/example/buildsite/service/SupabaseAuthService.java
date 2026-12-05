@@ -18,7 +18,7 @@ public class SupabaseAuthService {
   requireAdminConfig();Map<?,?> existing=findUser(email);Map<String,Object> payload=new java.util.HashMap<>();
   payload.put("password",password);payload.put("email_confirm",true);payload.put("user_metadata",Map.of("full_name",name,"account_type","customer"));
   Map<?,?> result;
-  if(existing==null){payload.put("email",email);result=http.post().uri(url+"/auth/v1/admin/users").header("apikey",secretKey).header(HttpHeaders.AUTHORIZATION,"Bearer "+secretKey).contentType(MediaType.APPLICATION_JSON).body(payload).retrieve().body(Map.class);}
+  if(existing==null){payload.put("email",email);result=http.post().uri(url+"/auth/v1/admin/users").header("apikey",secretKey).contentType(MediaType.APPLICATION_JSON).body(payload).retrieve().body(Map.class);}
   else {result=http.put().uri(url+"/auth/v1/admin/users/"+existing.get("id")).header("apikey",secretKey).header(HttpHeaders.AUTHORIZATION,"Bearer "+secretKey).contentType(MediaType.APPLICATION_JSON).body(payload).retrieve().body(Map.class);}
   Object id=result==null?null:result.get("id");if(id==null)throw new IllegalStateException("Supabase did not return a user ID.");return id.toString();
  }
