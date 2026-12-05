@@ -19,11 +19,11 @@ public class SupabaseAuthService {
   payload.put("password",password);payload.put("email_confirm",true);payload.put("user_metadata",Map.of("full_name",name,"account_type","customer"));
   Map<?,?> result;
   if(existing==null){payload.put("email",email);result=http.post().uri(url+"/auth/v1/admin/users").header("apikey",secretKey).contentType(MediaType.APPLICATION_JSON).body(payload).retrieve().body(Map.class);}
-  else {result=http.put().uri(url+"/auth/v1/admin/users/"+existing.get("id")).header("apikey",secretKey).header(HttpHeaders.AUTHORIZATION,"Bearer "+secretKey).contentType(MediaType.APPLICATION_JSON).body(payload).retrieve().body(Map.class);}
+  else {result=http.put().uri(url+"/auth/v1/admin/users/"+existing.get("id")).header("apikey",secretKey).contentType(MediaType.APPLICATION_JSON).body(payload).retrieve().body(Map.class);}
   Object id=result==null?null:result.get("id");if(id==null)throw new IllegalStateException("Supabase did not return a user ID.");return id.toString();
  }
  private Map<?,?> findUser(String email){
-  for(int page=1;page<=20;page++){Map<?,?> response=http.get().uri(url+"/auth/v1/admin/users?page="+page+"&per_page=100").header("apikey",secretKey).header(HttpHeaders.AUTHORIZATION,"Bearer "+secretKey).retrieve().body(Map.class);
+  for(int page=1;page<=20;page++){Map<?,?> response=http.get().uri(url+"/auth/v1/admin/users?page="+page+"&per_page=100").header("apikey",secretKey).retrieve().body(Map.class);
    Object raw=response==null?null:response.get("users");if(!(raw instanceof List<?> users)||users.isEmpty())return null;
    for(Object item:users)if(item instanceof Map<?,?> user&&email.equalsIgnoreCase(String.valueOf(user.get("email"))))return user;
    if(users.size()<100)return null;
