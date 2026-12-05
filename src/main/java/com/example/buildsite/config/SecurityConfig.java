@@ -1,42 +1,7 @@
 package com.example.buildsite.config;
-
-import com.example.buildsite.repo.AdminUserRepository;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.core.userdetails.User;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.web.SecurityFilterChain;
-
-@Configuration
-public class SecurityConfig {
-
-    @Bean
-    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        http
-            .authorizeHttpRequests(a -> a
-                .requestMatchers("/admin/login").permitAll()
-                .requestMatchers("/admin/**").hasRole("ADMIN")
-                .anyRequest().permitAll())               // public website
-            .formLogin(f -> f
-                .loginPage("/admin/login")
-                .loginProcessingUrl("/admin/login")
-                .defaultSuccessUrl("/admin", true)
-                .permitAll())
-            .logout(l -> l.logoutUrl("/admin/logout").logoutSuccessUrl("/"));
-        return http.build();
-    }
-
-    @Bean
-    UserDetailsService userDetailsService(AdminUserRepository repo) {
-        return username -> repo.findByUsername(username)
-            .map(u -> User.withUsername(u.getUsername()).password(u.getPassword()).roles("ADMIN").build())
-            .orElseThrow(() -> new UsernameNotFoundException(username));
-    }
-
-    @Bean
-    PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }
-}
+import com.example.buildsite.model.CustomerAccount; import com.example.buildsite.repo.AdminUserRepository; import com.example.buildsite.repo.CustomerAccountRepository; import org.springframework.context.annotation.*; import org.springframework.core.annotation.Order; import org.springframework.security.config.annotation.web.builders.HttpSecurity; import org.springframework.security.core.userdetails.*; import org.springframework.security.core.userdetails.User; import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder; import org.springframework.security.crypto.password.PasswordEncoder; import org.springframework.security.authentication.dao.DaoAuthenticationProvider; import org.springframework.security.web.SecurityFilterChain;
+@Configuration public class SecurityConfig{
+@Bean @Order(1) SecurityFilterChain customerChain(HttpSecurity http,CustomerAccountRepository repo,PasswordEncoder encoder)throws Exception{UserDetailsService uds=email->repo.findByEmailIgnoreCase(email).filter(CustomerAccount::isActive).map(c->User.withUsername(c.getEmail()).password(c.getPassword()).roles("CUSTOMER").build()).orElseThrow(()->new UsernameNotFoundException(email));DaoAuthenticationProvider p=new DaoAuthenticationProvider();p.setUserDetailsService(uds);p.setPasswordEncoder(encoder);http.securityMatcher("/customer/**").authenticationProvider(p).authorizeHttpRequests(a->a.requestMatchers("/customer/login").permitAll().anyRequest().hasRole("CUSTOMER")).formLogin(f->f.loginPage("/customer/login").loginProcessingUrl("/customer/login").defaultSuccessUrl("/customer/dashboard",true).failureUrl("/customer/login?error").permitAll()).logout(l->l.logoutUrl("/customer/logout").logoutSuccessUrl("/customer/login?logout"));return http.build();}
+@Bean @Order(2) SecurityFilterChain adminAndPublic(HttpSecurity http)throws Exception{http.authorizeHttpRequests(a->a.requestMatchers("/admin/login").permitAll().requestMatchers("/admin/**").hasRole("ADMIN").anyRequest().permitAll()).formLogin(f->f.loginPage("/admin/login").loginProcessingUrl("/admin/login").defaultSuccessUrl("/admin",true).permitAll()).logout(l->l.logoutUrl("/admin/logout").logoutSuccessUrl("/"));return http.build();}
+@Bean UserDetailsService userDetailsService(AdminUserRepository r){return u->r.findByUsername(u).map(x->User.withUsername(x.getUsername()).password(x.getPassword()).roles("ADMIN").build()).orElseThrow(()->new UsernameNotFoundException(u));}
+@Bean PasswordEncoder passwordEncoder(){return new BCryptPasswordEncoder();}}
