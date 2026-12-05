@@ -1,40 +1,8 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title th:text="${site.companyName}">Site</title>
-<link rel="stylesheet" th:href="@{/css/style.css}"></head>
-<body>
-<header class="nav">
-  <a class="brand" th:href="@{/}" th:text="${site.companyName}"></a>
-  <nav>
-    <a th:href="@{/}">Home</a>
-    <a th:href="@{/about}">About Us</a>
-    <a th:href="@{/products}">Products</a>
-    <a th:href="@{/contact}">Contact Us</a>
-  </nav>
-</header>
-<div th:if="${msg}" class="alert ok" th:text="${msg}"></div>
-<div th:if="${error}" class="alert err" th:text="${error}"></div>
-<section class="wrap section">
-  <h1>Products</h1>
-  <div class="grid">
-    <article class="card product-card" th:each="p : ${products}">
-      <a class="product-card-main" th:href="@{/products/{id}(id=${p.id})}">
-        <img th:if="${p.imagePath}" th:src="${p.imagePath}" alt="">
-        <div th:unless="${p.imagePath}" class="noimg">No image</div>
-        <h3 th:text="${p.name}"></h3>
-        <p th:text="${#strings.abbreviate(p.description, 120)}"></p>
-      </a>
-    </article>
-  </div>
-  <p th:if="${#lists.isEmpty(products)}">No products added yet.</p>
-</section>
-<footer class="footer">
-  <div class="wrap cols">
-    <div><h4 th:text="${site.companyName}"></h4><p th:text="${site.tagline}"></p></div>
-    <div><h4>Contact</h4><p th:text="${site.address}"></p><p th:text="${site.phone}"></p><p th:text="${site.email}"></p></div>
-    <div><h4>Hours</h4><p th:text="${site.workingHours}"></p></div>
-  </div>
-  <p class="copy">&copy; <span th:text="${site.companyName}"></span> &middot; <a th:href="@{/admin}">Admin Login</a></p>
-</footer>
-</body></html>
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${site.companyName} + ' | Products & Services'">Products & Services</title><link rel="stylesheet" th:href="@{/css/style.css}"></head><body>
+<header class="nav"><a class="brand" th:href="@{/}" th:text="${site.companyName}"></a><nav><a th:href="@{/}">Home</a><a th:href="@{/about}">About Us</a><a th:href="@{/products}">Products & Services</a><a th:href="@{/contact}">Contact Us</a></nav></header>
+<section class="wrap section catalogue-page"><div class="catalogue-heading"><span class="catalogue-kicker">GIGA CONSTRUCTION</span><h1>Products & Services</h1><p>Explore construction materials, interior design, painting, furniture and more. Select a product to view our work and send an enquiry.</p></div>
+<div class="catalogue-categories" th:if="${!#lists.isEmpty(categories)}"><a class="category-chip" th:classappend="${selectedCategory == null ? ' active' : ''}" th:href="@{/products}">All</a><a class="category-chip" th:each="c : ${categories}" th:classappend="${selectedCategory != null and selectedCategory == c.id ? ' active' : ''}" th:href="@{/products(category=${c.id})}" th:text="${c.name}"></a></div>
+<h2 class="catalogue-selected" th:if="${selectedCategoryName}" th:text="${selectedCategoryName}"></h2>
+<div class="grid catalogue-grid"><article class="card product-card catalogue-card" th:each="p : ${products}"><a class="product-card-main" th:href="@{/products/{id}(id=${p.id})}"><img th:if="${p.imagePath}" th:src="${p.imagePath}" th:alt="${p.name}"><div th:unless="${p.imagePath}" class="noimg">Project image coming soon</div><span class="catalogue-product-category" th:if="${p.categoryName}" th:text="${p.categoryName}"></span><h3 th:text="${p.name}"></h3><p th:text="${#strings.abbreviate(p.description,135)}"></p><span class="catalogue-view-link">View details <span aria-hidden="true">→</span></span></a></article></div>
+<p class="subproduct-empty" th:if="${#lists.isEmpty(products)}">No products found in this category yet. Please check back soon.</p></section>
+<footer class="footer"><div class="wrap cols"><div><h4 th:text="${site.companyName}"></h4><p th:text="${site.tagline}"></p></div><div><h4>Contact</h4><p th:text="${site.address}"></p><p th:text="${site.phone}"></p><p th:text="${site.email}"></p></div><div><h4>Hours</h4><p th:text="${site.workingHours}"></p></div></div><p class="copy">&copy; <span th:text="${site.companyName}"></span> &middot; <a th:href="@{/admin}">Admin Login</a></p></footer></body></html>

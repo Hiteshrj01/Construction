@@ -1,65 +1,11 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title th:text="${site.companyName}">Site</title>
-<link rel="stylesheet" th:href="@{/css/style.css}"></head>
-<body>
-<header class="nav">
-  <a class="brand" th:href="@{/}" th:text="${site.companyName}"></a>
-  <nav>
-    <a th:href="@{/}">Home</a>
-    <a th:href="@{/about}">About Us</a>
-    <a th:href="@{/products}">Products</a>
-    <a th:href="@{/contact}">Contact Us</a>
-  </nav>
-</header>
-<div th:if="${msg}" class="alert ok" th:text="${msg}"></div>
-<div th:if="${error}" class="alert err" th:text="${error}"></div>
-<section class="wrap section">
-  <a th:href="@{/products}">&larr; All products</a>
-  <h1 th:text="${product.name}"></h1>
-  <img th:if="${product.imagePath}" class="banner" th:src="${product.imagePath}" alt="">
-  <p class="pre" th:text="${product.description}"></p>
-
-  <section class="subproduct-enquiry-section">
-    <div class="subproduct-enquiry-heading">
-      <div>
-        <h2>Available Options</h2>
-        <p>Select a sub-product to enquire about its details.</p>
-      </div>
-    </div>
-    <p class="subproduct-enquiry-empty" th:if="${#lists.isEmpty(product.subProducts)}">No sub-products available yet.</p>
-
-    <div class="subproduct-enquiry-grid">
-      <article class="subproduct-enquiry-card" th:each="s : ${product.subProducts}"
-        th:with="enquiryText=${'Hello, I am interested in this sub-product.&#10;&#10;Main Product: ' + product.name + '&#10;Sub-product: ' + s.name + '&#10;Description: ' + (s.description != null ? s.description : 'Not provided') + (s.imagePath != null and !#strings.isEmpty(s.imagePath) ? '&#10;Image: ' + s.imagePath : '') + '&#10;&#10;Please share price, availability and more details.'},
-        enquirySubject=${'Enquiry: ' + s.name}">
-        <img th:if="${s.imagePath != null and !#strings.isEmpty(s.imagePath)}" class="subproduct-enquiry-image" th:src="${s.imagePath}" th:alt="${s.name}">
-        <div th:unless="${s.imagePath != null and !#strings.isEmpty(s.imagePath)}" class="subproduct-enquiry-noimage">No image available</div>
-        <div class="subproduct-enquiry-content">
-          <h3 th:text="${s.name}"></h3>
-          <p class="pre" th:text="${s.description}"></p>
-        </div>
-        <div class="subproduct-enquiry-actions">
-          <a class="btn enquiry-whatsapp"
-             th:if="${site.whatsappNumber != null and !#strings.isEmpty(site.whatsappNumber)}"
-             th:href="${'https://wa.me/' + #strings.replace(#strings.replace(#strings.replace(site.whatsappNumber, '+', ''), ' ', ''), '-', '') + '?text=' + #uris.escapeQueryParam(enquiryText)}"
-             target="_blank" rel="noopener">WhatsApp Enquiry</a>
-          <a class="btn outline"
-             th:if="${(site.enquiryEmail != null and !#strings.isEmpty(site.enquiryEmail)) or (site.email != null and !#strings.isEmpty(site.email))}"
-             th:href="${'mailto:' + (site.enquiryEmail != null and !#strings.isEmpty(site.enquiryEmail) ? site.enquiryEmail : site.email) + '?subject=' + #uris.escapeQueryParam(enquirySubject) + '&amp;body=' + #uris.escapeQueryParam(enquiryText)}">Email Enquiry</a>
-          <span class="enquiry-contact-missing" th:if="${(site.whatsappNumber == null or #strings.isEmpty(site.whatsappNumber)) and (site.enquiryEmail == null or #strings.isEmpty(site.enquiryEmail)) and (site.email == null or #strings.isEmpty(site.email))}">Enquiry contact details are not configured yet.</span>
-        </div>
-      </article>
-    </div>
-  </section>
-</section>
-<footer class="footer">
-  <div class="wrap cols">
-    <div><h4 th:text="${site.companyName}"></h4><p th:text="${site.tagline}"></p></div>
-    <div><h4>Contact</h4><p th:text="${site.address}"></p><p th:text="${site.phone}"></p><p th:text="${site.email}"></p></div>
-    <div><h4>Hours</h4><p th:text="${site.workingHours}"></p></div>
-  </div>
-  <p class="copy">&copy; <span th:text="${site.companyName}"></span> &middot; <a th:href="@{/admin}">Admin Login</a></p>
-</footer>
-</body></html>
+<html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${product.name} + ' | ' + ${site.companyName}">Product details</title><link rel="stylesheet" th:href="@{/css/style.css}"><link rel="stylesheet" th:href="@{/css/catalogue.css}"></head>
+<body><header class="nav"><a class="brand" th:href="@{/}" th:text="${site.companyName}"></a><nav><a th:href="@{/}">Home</a><a th:href="@{/about}">About Us</a><a th:href="@{/products}">Products & Services</a><a th:href="@{/contact}">Contact Us</a></nav></header>
+<section class="wrap section product-detail-page"><a class="back-link" th:href="@{/products}">&larr; All products & services</a><span class="catalogue-kicker" th:if="${product.categoryName}" th:text="${product.categoryName}"></span><h1 th:text="${product.name}"></h1><img th:if="${product.imagePath}" class="banner product-detail-cover" th:src="${product.imagePath}" th:alt="${product.name}"><p class="pre product-detail-description" th:text="${product.description}"></p>
+<section class="subproduct-enquiry-section"><div class="subproduct-enquiry-heading"><div><h2>Our Work & Available Options</h2><p>Explore project photos and details, then contact us directly for an enquiry.</p></div></div><p class="subproduct-enquiry-empty" th:if="${#lists.isEmpty(product.subProducts)}">Project details will be added soon.</p>
+<div class="subproduct-enquiry-grid"><article class="subproduct-enquiry-card" th:each="s : ${product.subProducts}" th:with="enquiryText=${'Hello, I am interested in this work.&#10;&#10;Category: ' + (product.categoryName != null ? product.categoryName : 'Not specified') + '&#10;Main Product: ' + product.name + '&#10;Work: ' + s.name + '&#10;Description: ' + (s.description != null ? s.description : 'Not provided') + (s.imagePath != null ? '&#10;Photo: ' + s.imagePath : '') + '&#10;&#10;Please contact me with more details.'}, enquirySubject=${'Enquiry: ' + s.name}">
+<img th:if="${s.imagePath != null and !#strings.isEmpty(s.imagePath)}" class="subproduct-enquiry-image" th:src="${s.imagePath}" th:alt="${s.name}"><div th:unless="${s.imagePath != null and !#strings.isEmpty(s.imagePath)}" class="subproduct-enquiry-noimage">Project photo coming soon</div>
+<div class="subproduct-enquiry-content"><h3 th:text="${s.name}"></h3><p class="pre" th:text="${s.description}"></p></div><div class="subproduct-enquiry-actions">
+<a class="btn enquiry-whatsapp" th:if="${site.whatsappNumber != null and !#strings.isEmpty(site.whatsappNumber)}" th:href="${'https://wa.me/' + #strings.replace(#strings.replace(#strings.replace(site.whatsappNumber, '+', ''), ' ', ''), '-', '') + '?text=' + #uris.escapeQueryParam(enquiryText)}" target="_blank" rel="noopener">WhatsApp Enquiry</a>
+<a class="btn outline" th:if="${(site.enquiryEmail != null and !#strings.isEmpty(site.enquiryEmail)) or (site.email != null and !#strings.isEmpty(site.email))}" th:href="${'mailto:' + (site.enquiryEmail != null and !#strings.isEmpty(site.enquiryEmail) ? site.enquiryEmail : site.email) + '?subject=' + #uris.escapeQueryParam(enquirySubject) + '&amp;body=' + #uris.escapeQueryParam(enquiryText)}">Email Enquiry</a></div></article></div></section></section>
+<footer class="footer"><div class="wrap cols"><div><h4 th:text="${site.companyName}"></h4><p th:text="${site.tagline}"></p></div><div><h4>Contact</h4><p th:text="${site.address}"></p><p th:text="${site.phone}"></p><p th:text="${site.email}"></p></div><div><h4>Hours</h4><p th:text="${site.workingHours}"></p></div></div><p class="copy">&copy; <span th:text="${site.companyName}"></span> &middot; <a th:href="@{/admin}">Admin Login</a></p></footer></body></html>
