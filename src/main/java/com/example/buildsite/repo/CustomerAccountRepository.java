@@ -1,0 +1,1 @@
+package com.example.buildsite.repo; import com.example.buildsite.model.CustomerAccount; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface CustomerAccountRepository extends JpaRepository<CustomerAccount,Long>{Optional<CustomerAccount> findByEmailIgnoreCase(String email);List<CustomerAccount> findAllByOrderByNameAsc();}
