@@ -1,0 +1,1 @@
+package com.example.buildsite.repo; import com.example.buildsite.model.CustomerProjectUpdate; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface CustomerProjectUpdateRepository extends JpaRepository<CustomerProjectUpdate,Long>{List<CustomerProjectUpdate> findAllByProjectIdOrderByWorkDateDescCreatedAtDesc(Long projectId);}
