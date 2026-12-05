@@ -1,63 +1,12 @@
 package com.example.buildsite.web;
-
-import com.example.buildsite.model.Category;
-import com.example.buildsite.repo.CategoryRepository;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-
-@Controller
-@RequestMapping("/admin/categories")
+import com.example.buildsite.config.FileStorage; import com.example.buildsite.model.Category; import com.example.buildsite.repo.CategoryRepository;
+import org.springframework.stereotype.Controller; import org.springframework.ui.Model; import org.springframework.web.bind.annotation.*; import org.springframework.web.multipart.MultipartFile; import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+@Controller @RequestMapping("/admin/categories")
 public class CategoryAdminController {
-    private final CategoryRepository categories;
-    public CategoryAdminController(CategoryRepository categories) { this.categories = categories; }
-
-    @GetMapping
-    public String list(Model model) {
-        model.addAttribute("categoryList", categories.findAllByOrderByNameAsc());
-        return "admin/categories";
-    }
-
-    @PostMapping
-    public String create(@RequestParam String name,
-                         @RequestParam(required = false) String description,
-                         RedirectAttributes ra) {
-        String clean = name == null ? "" : name.trim();
-        if (clean.isEmpty()) {
-            ra.addFlashAttribute("error", "Please enter a category name.");
-        } else if (categories.findAllByOrderByNameAsc().stream().anyMatch(c -> c.getName().equalsIgnoreCase(clean))) {
-            ra.addFlashAttribute("error", "This category already exists.");
-        } else {
-            Category category = new Category();
-            category.setName(clean);
-            category.setDescription(description);
-            categories.save(category);
-            ra.addFlashAttribute("msg", "Category added successfully.");
-        }
-        return "redirect:/admin/categories";
-    }
-
-    @PostMapping("/{id}/edit")
-    public String update(@PathVariable Long id, @RequestParam String name,
-                         @RequestParam(required = false) String description, RedirectAttributes ra) {
-        Category category = categories.findById(id).orElseThrow();
-        String clean = name == null ? "" : name.trim();
-        if (clean.isEmpty()) {
-            ra.addFlashAttribute("error", "Category name is required.");
-        } else {
-            category.setName(clean);
-            category.setDescription(description);
-            categories.save(category);
-            ra.addFlashAttribute("msg", "Category updated. Existing products keep their saved category label.");
-        }
-        return "redirect:/admin/categories";
-    }
-
-    @PostMapping("/{id}/delete")
-    public String delete(@PathVariable Long id, RedirectAttributes ra) {
-        categories.deleteById(id);
-        ra.addFlashAttribute("msg", "Category deleted. Products assigned to it remain available.");
-        return "redirect:/admin/categories";
-    }
+ private final CategoryRepository categories; private final FileStorage storage;
+ public CategoryAdminController(CategoryRepository categories,FileStorage storage){this.categories=categories;this.storage=storage;}
+ @GetMapping public String list(Model m){m.addAttribute("categoryList",categories.findAllByOrderByNameAsc());return "admin/categories";}
+ @PostMapping public String create(@RequestParam String name,@RequestParam(required=false) String description,@RequestParam(required=false) MultipartFile image,RedirectAttributes ra){String clean=name==null?"":name.trim();try{if(clean.isEmpty())throw new IllegalArgumentException("Please enter a category name.");if(categories.findAllByOrderByNameAsc().stream().anyMatch(c->c.getName().equalsIgnoreCase(clean)))throw new IllegalArgumentException("This category already exists.");Category c=new Category();c.setName(clean);c.setDescription(description);c.setImagePath(storage.save(image));categories.save(c);ra.addFlashAttribute("msg","Category created.");}catch(Exception e){ra.addFlashAttribute("error",e.getMessage());}return "redirect:/admin/categories";}
+ @PostMapping("/{id}/edit") public String update(@PathVariable Long id,@RequestParam String name,@RequestParam(required=false) String description,@RequestParam(required=false) MultipartFile image,RedirectAttributes ra){try{Category c=categories.findById(id).orElseThrow();c.setName(name.trim());c.setDescription(description);String p=storage.save(image);if(p!=null)c.setImagePath(p);categories.save(c);ra.addFlashAttribute("msg","Category updated.");}catch(Exception e){ra.addFlashAttribute("error",e.getMessage());}return "redirect:/admin/categories";}
+ @PostMapping("/{id}/delete") public String delete(@PathVariable Long id,RedirectAttributes ra){categories.deleteById(id);ra.addFlashAttribute("msg","Category deleted. Products are retained.");return "redirect:/admin/categories";}
 }
