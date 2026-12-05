@@ -40,7 +40,7 @@ public class FileStorage {
 
         String original = file.getOriginalFilename() == null ? "" : file.getOriginalFilename().toLowerCase();
         String ext = original.contains(".") ? original.substring(original.lastIndexOf('.') + 1) : "";
-        if (!List.of("jpg", "jpeg", "png", "webp", "gif").contains(ext))
+        if (!List.of("jpg", "jpeg", "png", "webp", "gif", "svg").contains(ext))
             throw new IllegalArgumentException("Only image files (jpg, png, webp, gif) are allowed");
 
         String name = UUID.randomUUID() + "." + ext;

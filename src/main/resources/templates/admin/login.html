@@ -1,14 +1,1 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Login</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
-<body class="admin">
-<form class="card narrow" th:action="@{/admin/login}" method="post">
-  <h1>Admin Login</h1>
-  <div th:if="${param.error}" class="alert err">Invalid username or password.</div>
-  <input name="username" placeholder="Username" required autofocus>
-  <input name="password" type="password" placeholder="Password" required>
-  <button class="btn">Sign in</button>
-  <p><a th:href="@{/}">&larr; Back to website</a></p>
-</form>
-</body></html>
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Sign In</title><link rel="stylesheet" th:href="@{/css/style.css}"></head><body class="admin-login-page"><main class="login-shell"><a class="site-brand" th:href="@{/}"><span class="brand-mark">G</span><span class="brand-name">Giga Construction</span></a><form class="login-card" th:action="@{/admin/login}" method="post"><span class="section-eyebrow">SECURE ADMIN ACCESS</span><h1>Welcome back</h1><p>Sign in to manage your website and project updates.</p><div th:if="${param.error}" class="alert err">Invalid username or password.</div><label>Username<input name="username" placeholder="Enter username" autocomplete="username" required autofocus></label><label>Password<input name="password" type="password" placeholder="Enter password" autocomplete="current-password" required></label><button class="btn hero-cta">Sign in to dashboard →</button><a class="login-back" th:href="@{/}">← Back to website</a></form><small class="login-foot">Giga Construction · Administration</small></main></body></html>
