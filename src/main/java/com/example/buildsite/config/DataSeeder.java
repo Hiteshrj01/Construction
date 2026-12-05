@@ -22,13 +22,13 @@ public class DataSeeder {
             }
             if (settings.count() == 0) {
                 SiteSetting s = new SiteSetting();
-                s.setCompanyName("BuildRight Constructions");
-                s.setTagline("Building trust, one structure at a time");
-                s.setHeroTitle("Quality Construction You Can Rely On");
+                s.setCompanyName("Giga Construction");
+                s.setTagline("Building better spaces. Building lasting trust.");
+                s.setHeroTitle("We build spaces that move life forward.");
                 s.setHeroImages("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80;https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=1600&q=80;https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1600&q=80");
-                s.setHeroText("We deliver residential, commercial and industrial projects on time and within budget.");
-                s.setAboutTitle("About Us");
-                s.setAboutText("Write your company story here from the Admin panel > Site Content.");
+                s.setHeroText("From construction materials and structural work to interiors, furniture and finishing — dependable solutions for every stage of your project.");
+                s.setAboutTitle("One partner for every part of your build.");
+                s.setAboutText("Giga Construction brings construction materials, building services and finishing solutions together. Explore our range, view our work and connect with our team for your next project.");
                 s.setMission("Our mission goes here.");
                 s.setVision("Our vision goes here.");
                 s.setPhone("+91 00000 00000");
