@@ -16,16 +16,17 @@ import java.security.Principal;
 public class AdminController {
     private final SiteSettingRepository settings;
     private final ProductRepository products;
+    private final CategoryRepository categories;
     private final SubProductRepository subs;
     private final ContactMessageRepository messages;
     private final AdminUserRepository admins;
     private final PasswordEncoder encoder;
     private final FileStorage storage;
 
-    public AdminController(SiteSettingRepository settings, ProductRepository products, SubProductRepository subs,
+    public AdminController(SiteSettingRepository settings, ProductRepository products, CategoryRepository categories, SubProductRepository subs,
                            ContactMessageRepository messages, AdminUserRepository admins,
                            PasswordEncoder encoder, FileStorage storage) {
-        this.settings = settings; this.products = products; this.subs = subs;
+        this.settings = settings; this.products = products; this.categories = categories; this.subs = subs;
         this.messages = messages; this.admins = admins; this.encoder = encoder; this.storage = storage;
     }
 
@@ -37,6 +38,7 @@ public class AdminController {
         m.addAttribute("productCount", products.count());
         m.addAttribute("subCount", subs.count());
         m.addAttribute("messageCount", messages.count());
+        m.addAttribute("categoryCount", categories.count());
         return "admin/dashboard";
     }
 
@@ -98,15 +100,16 @@ public class AdminController {
     @GetMapping("/products")
     public String productList(Model m) {
         m.addAttribute("products", products.findAll());
+        products.findAll().forEach(this::attachCategoryName);
         return "admin/products";
     }
 
     @PostMapping("/products")
     public String addProduct(@RequestParam String name, @RequestParam String description,
-                             @RequestParam(required = false) MultipartFile image, RedirectAttributes ra) {
+                             @RequestParam(required = false) Long categoryId, @RequestParam(required = false) MultipartFile image, RedirectAttributes ra) {
         try {
             Product p = new Product();
-            p.setName(name); p.setDescription(description); p.setImagePath(storage.save(image));
+            p.setName(name); p.setDescription(description); p.setCategoryId(categoryId); p.setImagePath(storage.save(image));
             products.save(p);
             ra.addFlashAttribute("msg", "Product added. You can now add sub-products below.");
             return "redirect:/admin/products/" + p.getId();
@@ -118,16 +121,18 @@ public class AdminController {
 
     @GetMapping("/products/{id}")
     public String productEdit(@PathVariable Long id, Model m) {
-        m.addAttribute("product", products.findById(id).orElseThrow());
+        Product product = products.findById(id).orElseThrow();
+        attachCategoryName(product);
+        m.addAttribute("product", product);
         return "admin/product-edit";
     }
 
     @PostMapping("/products/{id}/edit")
     public String updateProduct(@PathVariable Long id, @RequestParam String name, @RequestParam String description,
-                                @RequestParam(required = false) MultipartFile image, RedirectAttributes ra) {
+                                @RequestParam(required = false) Long categoryId, @RequestParam(required = false) MultipartFile image, RedirectAttributes ra) {
         try {
             Product p = products.findById(id).orElseThrow();
-            p.setName(name); p.setDescription(description);
+            p.setName(name); p.setDescription(description); p.setCategoryId(categoryId);
             String path = storage.save(image);
             if (path != null) p.setImagePath(path);
             products.save(p);
@@ -142,6 +147,10 @@ public class AdminController {
     public String deleteProduct(@PathVariable Long id) {
         products.deleteById(id);
         return "redirect:/admin/products";
+    }
+
+    private void attachCategoryName(Product product) {
+        if (product.getCategoryId() != null) product.setCategoryName(categories.findById(product.getCategoryId()).map(Category::getName).orElse(null));
     }
 
     // ---------- Sub products ----------
